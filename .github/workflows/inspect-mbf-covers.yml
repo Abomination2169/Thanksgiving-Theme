@@ -1,4 +1,4 @@
-name: Inspect Thanksgiving cover formats
+name: Inspect Christmas Eve cover format
 on:
   push:
     branches: [fix/mbf-embedded-covers]
@@ -23,11 +23,11 @@ jobs:
                   image.load()
                   print(f'{label}: {image.format} {image.mode} {image.width}x{image.height}, exact 16:9={image.width * 9 == image.height * 16}')
 
-          for ref in ('v1.0.1', 'main'):
-              with urlopen(f'https://raw.githubusercontent.com/Abomination2169/Thanksgiving-Theme/{ref}/Cover.png', timeout=60) as response:
+          for ref in ('v1.0.0',):
+              with urlopen(f'https://raw.githubusercontent.com/Abomination2169/Christmas-Eve-Theme/{ref}/Cover.png', timeout=60) as response:
                   show(f'{ref} Cover.png', response.read())
 
-          with urlopen('https://github.com/Abomination2169/Thanksgiving-Theme/releases/download/v1.0.1/Thanksgiving-Theme-v1.0.1.qmod?inspect=1', timeout=120) as response:
+          with urlopen('https://github.com/Abomination2169/Christmas-Eve-Theme/releases/download/v1.0.0/Christmas.Eve.Theme.qmod?inspect=1', timeout=120) as response:
               package = io.BytesIO(response.read())
           with ZipFile(package) as archive:
               names = archive.namelist()
